@@ -43,8 +43,9 @@ Peanuts Native `dm/games/0100801011C3E000/game.tsv` on default main:
 - **VERIFIED:** the 3decker README describes a seven-function, all-or-nothing `MATCH_CUTS` timing patch and says the functions must all match before application.
 - **VERIFIED:** the 3decker README explicitly identifies the missing 30 Hz fallback as open work. Its existing `option_patch` mechanism is offset-based, while P5S timing is function-matched. The README says the seven function offsets must be read from the player's own dump and every cut needs an expected/replacement word row.
 - **VERIFIED:** the Peanuts default-main profile contains four `fps_lock` entries; the 3decker README says the 60 Hz timing implementation uses seven function fingerprints. These are not equivalent representations.
-- **UNKNOWN:** whether the exact Peanuts branch/device patch semantics and four offsets safely reproduce the full seven-function timing change. No matching NSO bytes or complete profile patch source were available to this run.
-- **BLOCKER:** do not port the four offset rows as a substitute for the seven-function patch or invent missing option offsets. Do not change the default 60 Hz behavior until a reviewed opt-out design is implemented and tested.
+- **VERIFIED:** the 3decker experiment branch already contains `dm/games/0100801011C3E000/patches.tsv` (blob `97c53ee4e30e728025e888c8fc3a4c9fa87b3782`): seven `match_function` entries with their fingerprints and grouped `match_cut` original/replacement words, plus a binding that records 1.0.0 main validation. This is stronger evidence than the profile metadata alone.
+- **UNKNOWN:** the absolute function start offsets in the user's exact v0 `main` NSO. The seven patch entries are function-relative and do not provide the absolute `main` offsets required by the existing `option_patch` mechanism. The NSO itself was not available as a file in this GitHub audit.
+- **BLOCKER:** do not invent the seven absolute offsets or port the four Peanuts `fps_lock` rows as a substitute. The 30 Hz opt-out remains blocked until the exact NSO yields verified function starts and a complete reverse-word `option_patch` table, followed by rewriter-equivalence tests.
 
 ### Required completion evidence
 
@@ -77,8 +78,9 @@ Peanuts Native `dm/games/0100830004FB6000/game.tsv` on default main:
 - **VERIFIED:** the two profiles target different main Build IDs and different game versions. They must remain separate build rows; the Peanuts base v0 cannot replace the 3decker update 1.2 profile.
 - **VERIFIED:** Peanuts profile comments state that the RomFS identity/version is unverified and capture remains gated on exact registered module set and matching RomFS/version identity.
 - **VERIFIED:** the 3decker update 1.2 README says the shader map includes WAD arrays, loose GLSLC, boot captures and main shaders, and that the profile is not yet tested in 3decker-NX itself.
-- **VERIFIED:** the Peanuts profile has no `shader_map.tsv` content available on the default-main path through the file API in this audit; the profile metadata alone is insufficient to establish a complete shader inventory or translation compatibility.
-- **BLOCKER:** do not add the base v0 as a usable second build until its complete module set, RomFS marker, package version, shader map and shader-source provenance are independently verified against the same base v0 dump.
+- **VERIFIED:** Peanuts Native `dm/games/0100830004FB6000/shader_map.tsv` is present on `main` (blob `c685aff55e06ee0f67220f48899bf417aacc15a6`), with 4,515 data rows: 942 vertex and 3,573 pixel entries across `vs_final.bin`, `ps_final.bin`, `ps_main.bin`, `vs_main.bin`, `vs_runtime.bin`, and `ps_runtime.bin`. The Peanuts profile README describes this as an experimental v0 map and says runtime GLSLC captures remain unverified.
+- **VERIFIED:** the 3decker update 1.2 map is a different file (blob `216ef530c9aecad59ea88e91651e42384f643ff1`) with 8,968 rows: 1,834 vertex and 7,134 pixel entries. The two maps share source-path families but contain different control hashes and row counts; they are not interchangeable.
+- **BLOCKER:** the base-v0 map's presence does not establish complete shader coverage or successful translation. Keep it as experimental evidence until the exact base v0 RomFS/package identity and map provenance are confirmed, runtime GLSLC needs are resolved, and the v0 map is tested independently. Do not borrow update 1.2 shader rows.
 - **BLOCKER:** no game dumps, shader binaries, APKs, proprietary assets, or native libraries may be copied to GitHub.
 
 ### Required completion evidence
@@ -107,7 +109,7 @@ Peanuts Native `dm/games/0100830004FB6000/game.tsv` on default main:
 | L.A. Noire base-v0 profile integration | BLOCKED | RomFS identity and complete shader evidence remain unverified |
 | Parser/profile tests | NOT RUN | No local checkout/runtime was available in this execution |
 | Rewriter-equivalence tests | NOT RUN | Requires local test environment and exact source tree |
-| Shader split/translation | NOT RUN | Requires private game data and local shader toolchain |
+| Shader split/translation | NOT RUN | GitHub map metadata was inspected; no local split/translation run was available |
 | Android APK build | NOT RUN | No build runner/toolchain was invoked |
 | Android device validation | NOT RUN | No device session or APK was available |
 
@@ -117,3 +119,12 @@ Peanuts Native `dm/games/0100830004FB6000/game.tsv` on default main:
 - Keep `experiment/peanuts-game-profiles` as an audit branch; no profile code or binary data added.
 - Do not open a PR or merge.
 - The next implementation cannot safely be completed from repository metadata alone. It requires local, exact-build game inputs and a runnable test/build environment. The missing inputs are not replaceable with guesses or upstream update data.
+
+
+## 2026-12-26 follow-up correction
+
+A second source pass recovered evidence that was not available in the first pass:
+
+- The P5S seven-function patch table is present in the experiment branch. The remaining 30 Hz option blocker is specifically the missing absolute function-start offsets from the exact v0 main NSO, not missing function fingerprints or cut-word definitions.
+- The L.A. Noire Peanuts base-v0 shader map is present and has 4,515 rows. The earlier statement that the map could not be retrieved was incomplete and is superseded by the verified blob SHA and row counts above.
+- These corrections do not change the NO-GO decision: neither game has been built or validated in 3decker-NX on Android, and L.A. Noire's base-v0 map remains experimental rather than proven complete.
