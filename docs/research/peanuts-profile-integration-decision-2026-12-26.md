@@ -105,7 +105,7 @@ Peanuts Native `dm/games/0100830004FB6000/game.tsv` on default main:
 |---|---|---|
 | GitHub access to both repos | PASS | Repository metadata and file reads succeeded |
 | Profile/build identity comparison | PASS | Exact game.tsv blobs and Build IDs read |
-| P5S option implementation | BLOCKED | Seven exact cut offsets/words and a validated option design are missing |
+| P5S option implementation | BLOCKED | Seven function-relative cut sets are present and the rewriter supports MATCH_CUTS; absolute function-start offsets needed by option_patch are still missing |
 | L.A. Noire base-v0 profile integration | BLOCKED | RomFS identity and complete shader evidence remain unverified |
 | Parser/profile tests | NOT RUN | No local checkout/runtime was available in this execution |
 | Rewriter-equivalence tests | NOT RUN | Requires local test environment and exact source tree |
@@ -128,3 +128,6 @@ A second source pass recovered evidence that was not available in the first pass
 - The P5S seven-function patch table is present in the experiment branch. The remaining 30 Hz option blocker is specifically the missing absolute function-start offsets from the exact v0 main NSO, not missing function fingerprints or cut-word definitions.
 - The L.A. Noire Peanuts base-v0 shader map is present and has 4,515 rows. The earlier statement that the map could not be retrieved was incomplete and is superseded by the verified blob SHA and row counts above.
 - These corrections do not change the NO-GO decision: neither game has been built or validated in 3decker-NX on Android, and L.A. Noire's base-v0 map remains experimental rather than proven complete.
+
+- **VERIFIED:** 3decker's `dm/tools/patch_nso.py` loads profile `MATCH_CUTS` tables and resolves them against function fingerprints; `dm/tools/nso_match.py` explicitly parses and validates `match_function` / `match_cut` rows. The existing seven-function P5S patch is therefore on a supported rewriter path.
+- **VERIFIED:** `dm/games/game.py` validates `option_patch` rows as `<option ENV> <registered main build> <aligned absolute 0xoffset> <expected LE word> <replacement LE word>`, with duplicate-site and option-group checks. The P5S patch table supplies the function-relative cut offsets and exact instruction words, but not the absolute function start addresses. This confirms the blocker is address resolution from the exact v0 main NSO, not a missing rewriter feature or missing cut-word definitions.
