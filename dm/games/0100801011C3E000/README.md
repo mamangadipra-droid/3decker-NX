@@ -1,6 +1,6 @@
 # Persona 5 Strikers (`0100801011C3E000`)
 
-> **3decker-NX:** imported with the Polar profiles, not yet tested in 3decker-NX (sin probar). Runs described below are from other apps or devices; players' reports from this app decide when this mark goes.
+> **3decker-NX:** PLAYABLE-TESTED on Android (user-confirmed, 60 Hz default configuration). The device result below is from the player's real-device session; compatibility is specific to the recorded device, driver, game build and tested configuration.
 
 Base game 1.0.0 (`v0`), SDK 8.3.2. Koei Tecmo's KTGL on NVN. Modules `main`, `subsdk0` (NintendoSDK_movie) and `sdk`. The two DLC packages provide licenses for indices 1 and 2.
 
@@ -13,6 +13,12 @@ Base game 1.0.0 (`v0`), SDK 8.3.2. Koei Tecmo's KTGL on NVN. Modules `main`, `su
 ## Mac validation
 
 On an Apple M6 with Xcode 27.2 (27B52), all 23,092 Mac shaders compiled, with no undecoded bindings or reported translation losses. The windowed run rendered the startup logos, title and menu, granted the DLC items on New Game, and reached the opening Shibuya battle. A 300-frame standing-still window in the battle measured frame time p50 33.34 ms and p95 34.81 ms, with 3.3 GB resident and 2.3 GB allocated by Metal. This diagnostic launch disabled pipeline prebuild and paused for 15.5 seconds at the battle transition while compiling 48 first-use pipelines.
+
+## Android validation
+
+- **PLAYABLE-TESTED (user-confirmed):** Persona 5 Strikers base v0 / 1.0.0, Build ID `c4df04f647bdc727926348bd9a9918c8`, on Adreno 829 with Turnip `v27.0.0-R4-patched`. APK was built by GitHub Actions run [51941620703](https://github.com/mamangadipra-droid/3decker-NX/actions/runs/51941620703), including `nximport` and the 24 absolute 60 Hz `cut` rows. The real-device log was `0100801011C3E000-20261226-192126.log`; the `DM_P5S_30HZ` option was off (default 60 Hz).
+- Across 8,231 frames, present interval remained `1` for 100% of frames and the window frame rate was 60 fps; no interval 1 → 2 transition was observed. Gameplay measured 58.6–60.2 fps, with 1,000–1,432 draws/frame, GPU p50 9.4–12.5 ms, thermal level 3 and headroom 1.00–1.05. No crash or SIGSEGV was reported.
+- This confirms the tested default 60 Hz configuration on the recorded device. It does not establish compatibility on every GPU/driver or validate the optional 30 Hz mode.
 
 ## Frame rate
 
@@ -33,7 +39,6 @@ From the title screen, choose New Game and dismiss the DLC notices. At the openi
 
 ## Open
 
-- **3decker-NX: no way to turn the 60 Hz timing off.** The patch is applied at Prepare to every copy of 1.0.0, and the game counts gameplay in 1/60 s units, so a phone that cannot hold 60 fps plays it slower than real time (probable, not measured here). A game option should offer the game's own 30 Hz timing, default off so nothing changes for anyone who does not pick it. The existing mechanism for that is an `option` row with `option_patch` rows (the loader writes the original words back over the patched ones at start), but those take absolute `main` offsets of the registered build, and the patch here is function-matched (`MATCH_CUTS`: sizes and fingerprints, no offsets). Needed first: the seven functions' offsets in 1.0.0 `main` (build `c4df04f6…`), read from the player's own dump, then one `option_patch` row per cut word with the patched word as the expected word and the original as the replacement. A rewriter-side switch is not an option without a byte comparison of every game's rewrite (`dm/tools/rewriter_equiv`).
 - Verify combat beyond the opening battle's standing-still check, later areas and save/load on the Mac.
 - Optional 120 fps needs separate timing corrections. A diagnostic run on the Apple M6 reached a median frame time of 8.34 ms and advanced the KIDS clock 10.00 game seconds in 5.02 wall seconds. A second run with a 1/120-second KIDS step advanced that clock 5.00 game seconds in 5.02 wall seconds, while the separate startup counter at `main+0x504008` still added 120 ticks per second. Its 60 fps baseline added 120 ticks in 2.15 seconds. Other readers use the same whole-tick step as a divisor, for example `main+0x1fb560`. A 120 fps mode needs an audit of the readers before they can receive fractional steps or alternate between zero and one tick.
 - The iOS build and device validation remain open.
