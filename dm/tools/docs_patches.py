@@ -560,7 +560,6 @@ PATCH_LEDGER = [   # (title ID, the BINDING entry's 'what', entry {'class', 'why
     ('0100ECD018EBE000', 'frame step floor 2 → 1 vsync, and its frame step', {'class': 'enhance', 'why': '60 fps: the console runs it at 30'}),
     ('0100F2C0115B6000', '60 fps frame step and render scale', {'class': 'enhance', 'why': '60 fps and a render scale choice'}),
     ('0100FF500E34A000', 'party follow above 30 fps: arrive speed-cut cap', {'class': 'enhance', 'why': 'party members follow at 60 fps as they do at 30: the console runs it at 30'}),
-    ('0100801011C3E000', 'DM_P5S_30HZ', {'class': 'enhance', 'why': "the player may opt into Persona 5 Strikers' original 30 Hz gameplay timing when a device cannot sustain 60 FPS; this changes only the selected profile's timing behavior"}),
 ]
 
 
