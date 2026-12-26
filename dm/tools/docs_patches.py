@@ -456,6 +456,8 @@ OPTION_LEDGER = [   # (title ID, row, entry)
      'retire': "replay: an image made and uploaded for a pool slot before the first draw or dispatch that samples it, for every game, so no profile needs every registered texture made"}),
     ('0100CBF022E18000', 'DM_NBA_MYCAREER_OFFLINE', {'class': 'choice', 'what': "option_patch words that keep MyCAREER on the game's own offline code: the menu, save, build editor and save-load stops go through, and the chapter that would enter the online City plays the career's next scheduled game instead (MyCareer_PlayNextGame)",
      'why': "a player option, off by default: without a network the game refuses MyCAREER and a loaded career waits for the City's world server for good; the option trades the City, its story scenes and online rewards for an offline season"}),  # PEANUTS
+    ('0100801011C3E000', 'DM_P5S_30HZ', {'class': 'choice', 'what': "an opt-in option_patch set that restores Persona 5 Strikers' original 30 Hz gameplay timing for devices that cannot sustain 60 FPS",
+     'why': "player-selectable timing choice, off by default; restart required. The existing native 60 Hz behavior remains the default"}),
 ]
 _TSB_CHECK = ("a check, not a fix and no repair: the rewriter's Unity 2018 ThreadedStreamBuffer rule makes the load-acquires for every Unity 2018 module (patch_nso.py unity_tsb_sites), "
               "and the profile's `rule unity_tsb <count>` row only makes a rewrite where it changes fewer loads than the cut rows it listed until 2026-12-07 a [RED] line")
@@ -558,8 +560,7 @@ PATCH_LEDGER = [   # (title ID, the BINDING entry's 'what', entry {'class', 'why
     ('0100ECD018EBE000', 'frame step floor 2 → 1 vsync, and its frame step', {'class': 'enhance', 'why': '60 fps: the console runs it at 30'}),
     ('0100F2C0115B6000', '60 fps frame step and render scale', {'class': 'enhance', 'why': '60 fps and a render scale choice'}),
     ('0100FF500E34A000', 'party follow above 30 fps: arrive speed-cut cap', {'class': 'enhance', 'why': 'party members follow at 60 fps as they do at 30: the console runs it at 30'}),
-    ('0100801011C3E000', 'DM_P5S_30HZ', {'class': 'choice', 'what': "an opt-in option_patch set that restores Persona 5 Strikers' original 30 Hz gameplay timing for devices that cannot sustain 60 FPS",
-     'why': "player-selectable compatibility choice; restart required. Android Prepare must verify F4's 60 Hz installation: its MATCH_CUTS check failed with Capstone 5.0.7 because callee 0x4de2f0 was undecodable"}),
+    ('0100801011C3E000', 'DM_P5S_30HZ', {'class': 'enhance', 'why': "the player may opt into Persona 5 Strikers' original 30 Hz gameplay timing when a device cannot sustain 60 FPS; this changes only the selected profile's timing behavior"}),
 ]
 
 
