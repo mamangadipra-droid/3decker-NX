@@ -1,0 +1,87 @@
+name: Android APK (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      flavor:
+        description: Android APK flavor
+        required: true
+        type: choice
+        options:
+          - standard
+          - legacy
+          - mali
+        default: standard
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # android/ondevice/build.sh is a macOS/zsh build script; use macOS intentionally.
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      ANDROID_NDK_HOME: ${{ runner.tool_cache }}/android-ndk/28.2.13676358
+    steps:
+      - name: Checkout selected ref
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          submodules: recursive
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Android SDK and NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install pinned Android NDK
+        shell: bash
+        run: |
+          sdkmanager "ndk;28.2.13676358"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - name: Install native build tools
+        run: |
+          brew install cmake ninja
+          brew install dotnet@10 || true
+          echo "$(brew --prefix dotnet@10)/bin" >> "$GITHUB_PATH"
+
+      - name: Build on-device packer stage
+        shell: zsh
+        run: |
+          chmod +x android/app/gradlew android/ondevice/build.sh
+          android/ondevice/build.sh "$RUNNER_TEMP/nx-pack-stage"
+
+      - name: Build standard arm64 APK
+        working-directory: android/app
+        run: |
+          ./gradlew --no-daemon -PnxFlavor="${{ inputs.flavor }}" -PnxPackStage="$RUNNER_TEMP/nx-pack-stage/stage" -PnxLsfg=true apk
+
+      - name: Verify APK and print SHA-256
+        shell: bash
+        run: |
+          APK="android/app/out/nxnative-android.apk"
+          test -s "$APK"
+          file "$APK"
+          shasum -a 256 "$APK" | tee "$RUNNER_TEMP/apk-sha256.txt"
+          mkdir -p artifacts
+          cp "$APK" artifacts/3decker-nx-${{ inputs.flavor }}-arm64.apk
+          cp "$RUNNER_TEMP/apk-sha256.txt" artifacts/SHA256SUMS.txt
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3decker-nx-${{ inputs.flavor }}-arm64-${{ github.sha }}
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 14
