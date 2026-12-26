@@ -89,6 +89,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon apk \
             -PnxFlavor=standard \
+            -PnxApp=peanuts \
             -PnxGames=0100801011C3E000 \
             -PnxPackStage="$RUNNER_TEMP/nxnative-pack/stage"
 
