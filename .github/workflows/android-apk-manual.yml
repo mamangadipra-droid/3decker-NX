@@ -2,6 +2,12 @@ name: Android APK (manual, PR #1)
 
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: "Git ref to build (branch, tag, or commit)"
+        type: string
+        required: false
+        default: "main"
 
 permissions:
   contents: read
@@ -19,6 +25,7 @@ jobs:
       - name: Check out selected ref
         uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.ref || github.ref }}
           fetch-depth: 1
 
       - name: Set up JDK 21
@@ -70,15 +77,15 @@ jobs:
 
       - name: Configure Android SDK path for Gradle
         run: |
-          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > android/app/local.properties
+          printf 'sdk.dir=%s\\n' "$ANDROID_HOME" > android/app/local.properties
 
       - name: Build PR #1 Persona 5 Strikers APK
         working-directory: android/app
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon apk \
-            -PnxFlavor=standard \
-            -PnxGames=0100801011C3E000 \
+          ./gradlew --no-daemon apk \\
+            -PnxFlavor=standard \\
+            -PnxGames=0100801011C3E000 \\
             -PnxPackStage="$RUNNER_TEMP/nxnative-pack/stage"
 
       - name: Verify APK and print SHA-256
