@@ -558,6 +558,8 @@ PATCH_LEDGER = [   # (title ID, the BINDING entry's 'what', entry {'class', 'why
     ('0100ECD018EBE000', 'frame step floor 2 → 1 vsync, and its frame step', {'class': 'enhance', 'why': '60 fps: the console runs it at 30'}),
     ('0100F2C0115B6000', '60 fps frame step and render scale', {'class': 'enhance', 'why': '60 fps and a render scale choice'}),
     ('0100FF500E34A000', 'party follow above 30 fps: arrive speed-cut cap', {'class': 'enhance', 'why': 'party members follow at 60 fps as they do at 30: the console runs it at 30'}),
+    ('0100801011C3E000', 'DM_P5S_30HZ', {'class': 'choice', 'what': "an opt-in option_patch set that restores Persona 5 Strikers' original 30 Hz gameplay timing for devices that cannot sustain 60 FPS",
+     'why': "player-selectable compatibility choice; restart required. Android Prepare must verify F4's 60 Hz installation: its MATCH_CUTS check failed with Capstone 5.0.7 because callee 0x4de2f0 was undecodable"}),
 ]
 
 
