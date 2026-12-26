@@ -77,6 +77,7 @@ jobs:
       - name: Build on-device packer stage (arm64)
         run: |
           zsh android/ondevice/build.sh "$RUNNER_TEMP/nxnative-pack" all
+          zsh peanuts/scripts/ondevice-stage.sh "$RUNNER_TEMP/nxnative-pack" zbic
 
       - name: Configure Android SDK path for Gradle
         run: |
