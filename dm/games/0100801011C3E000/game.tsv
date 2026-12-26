@@ -1,0 +1,70 @@
+# Persona 5 Strikers (Switch, 1.0.0 / v0), Koei Tecmo's KTGL on NVN, SDK 8.3.2.
+# Format: see dm/games/README.md
+
+# ---- Identity ----
+title_id	0100801011C3E000
+program_id	0100801011C3E000
+
+# ---- App ----
+name	Persona 5 Strikers
+ipa	Persona5Strikers.ipa
+app_category	public.app-category.role-playing-games
+pad_layout	full
+
+# ---- Versions ----
+build	v0	1.0.0	main=c4df04f647bdc727926348bd9a9918c8	subsdk0=721b196b95fde7248f270bdbcad7ac53	sdk=0444aea83c4abc8f12a7ac7ba5c0dd3a
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+# subsdk0 is NintendoSDK_movie (startup videos and opening movie).
+modules	main subsdk0 sdk
+romfs_marker	data/motor_rsc/FieldEditor4.rdb.bin_0
+zip_store	.bin:.bin_0:.file:.mp4:.rdb:.webm:.metallib
+
+# ---- Memory ----
+# The NPDM declares no system resource. The stock application pool in a 4 GiB partition gives the SDK a 3.14 GB heap at startup.
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x0
+# The game sizes its heap as pool − used memory, and SetHeapSize must fit beside the code. Android's rewritten modules take 0x4198000
+# (65.6 MB, 0x4200000 rounded), more than the default 64 MB, so on 3decker-NX 1.6.0 (AYN Thor, report #189) SetHeapSize(0xc9400000)
+# failed (log: "SetHeapSize 0xc9400000 + modules 0x4200000 > app pool 0xcd500000"), the game went on without a heap and its first
+# write at heap base 0 + 0x9fff30 crashed (SIGSEGV pc=main+0x4c3d40). As in Age of Calamity (KTGL too): used memory covers the image,
+# plus 4 MB (profile_guess.py mem_used / heap_signals give 0x4600000 for this log).
+mem_used	0x4600000
+
+# ---- Shader split ----
+# NVN reports near=0 at device setup. The pipeline prebuild uses the same depth mode as the game.
+depth_mode	zero
+shader_groups	/data/=data
+shader_note	Persona 5 Strikers shaders
+
+# ---- Player timing option ----
+option	DM_P5S_30HZ	Native 30 Hz timing	Restore Persona 5 Strikers' original 30 Hz gameplay timing. Use this on devices that cannot sustain 60 FPS. Restart the game to apply.	restart
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4c2174	09008052	e9030032
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4c2180	89078052	e90f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4c2188	2b008052	eb031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4c2194	094ea852	093ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d76d4	09008052	e9030032
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d76dc	28008052	e8031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d76e8	89078052	e90f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d76f4	094ea852	093ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d8744	09008052	e9030032
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d8750	29008052	e9031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d875c	89078052	e90f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d8768	094ea852	093ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d9920	3f050071	3f090071
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4dc1fc	29008052	e9031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4dc204	8b078052	eb0f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4dc214	0a4ea852	0a3ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f3d64	09008052	e9030032
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f3d70	89078052	e90f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f3d78	2b008052	eb031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f3d84	094ea852	093ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f4038	2a008052	ea031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f4044	8a078052	ea0f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f4050	0a4ea852	0a3ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x5a7adc	2800c0f2	4800c0f2
