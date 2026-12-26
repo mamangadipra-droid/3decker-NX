@@ -2,6 +2,12 @@ name: Android APK (manual, PR #1)
 
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: "Git ref to build (branch, tag, or commit)"
+        type: string
+        required: false
+        default: "main"
 
 permissions:
   contents: read
@@ -19,6 +25,7 @@ jobs:
       - name: Check out selected ref
         uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.ref || github.ref }}
           fetch-depth: 1
 
       - name: Set up JDK 21
