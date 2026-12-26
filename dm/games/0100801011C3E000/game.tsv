@@ -41,3 +41,30 @@ mem_used	0x4600000
 depth_mode	zero
 shader_groups	/data/=data
 shader_note	Persona 5 Strikers shaders
+
+# ---- Player timing option ----
+option	DM_P5S_30HZ	Native 30 Hz timing	Restore Persona 5 Strikers' original 30 Hz gameplay timing. Use this on devices that cannot sustain 60 FPS. Restart the game to apply.	restart
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4c2174	09008052	e9030032
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4c2180	89078052	e90f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4c2188	2b008052	eb031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4c2194	094ea852	093ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d76d4	09008052	e9030032
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d76dc	28008052	e8031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d76e8	89078052	e90f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d76f4	094ea852	093ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d8744	09008052	e9030032
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d8750	29008052	e9031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d875c	89078052	e90f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d8768	094ea852	093ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4d9920	3f050071	3f090071
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4dc1fc	29008052	e9031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4dc204	8b078052	eb0f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4dc214	0a4ea852	0a3ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f3d64	09008052	e9030032
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f3d70	89078052	e90f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f3d78	2b008052	eb031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f3d84	094ea852	093ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f4038	2a008052	ea031f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f4044	8a078052	ea0f1f32
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x4f4050	0a4ea852	0a3ea852
+option_patch	DM_P5S_30HZ	c4df04f647bdc727926348bd9a9918c8	0x5a7adc	2800c0f2	4800c0f2
